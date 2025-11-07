@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ecomarket</title>
+    <link rel="shortcut icon" href="leaf-logo.png" type="image/x-icon">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        color: #fff;
+        background: white;
+        overflow-x: hidden;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* === HEADER === */
+      .header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 100;
+        padding: 24px 0;
+        transition: all 0.4s ease;
+      }
+
+      .header.scrolled {
+        background: rgba(10, 20, 10, 0.85);
+        backdrop-filter: blur(12px);
+        padding: 16px 0;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .header .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      /* Logo */
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: white;
+      }
+
+      .logo-img {
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 4px;
+      }
+
+      .logo-text h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 2px;
+      }
+
+      .logo-text p {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1.8px;
+        opacity: 0.9;
+        font-weight: 500;
+      }
+
+      /* Navigation */
+      .nav ul {
+        display: flex;
+        list-style: none;
+        gap: 36px;
+      }
+
+      .nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        position: relative;
+        transition: color 0.3s ease;
+      }
+
+      .nav a::after {
+        content: '';
+        position: absolute;
+        bottom: -6px;
+        left: 0;
+        width: 0;
+        height: 1.5px;
+        background: #a8e6a8;
+        transition: width 0.3s ease;
+      }
+
+      .nav a:hover {
+        color: #a8e6a8;
+      }
+
+      .nav a:hover::after {
+        width: 100%;
+      }
+
+      /* Header Right */
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        font-size: 14px;
+      }
+
+      .language {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        font-weight: 500;
+        text-transform: uppercase;
+      }
+
+      .icon-btn {
+        color: white;
+        text-decoration: none;
+        font-size: 18px;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .icon-btn:hover {
+        color: #a8e6a8;
+        transform: scale(1.1);
+      }
+
+      .cart-count {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: #a8e6a8;
+        color: #0a1a0a;
+        font-size: 10px;
+        font-weight: 600;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* === SEARCH OVERLAY === */
+      .search-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.92);
+        backdrop-filter: blur(12px);
+        z-index: 999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+
+      .search-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .search-container {
+        width: 100%;
+        max-width: 700px;
+        padding: 0 40px;
+        text-align: center;
+        transform: translateY(20px);
+        transition: transform 0.5s ease;
+      }
+
+      .search-overlay.active .search-container {
+        transform: translateY(0);
+      }
+
+      .search-input-wrapper {
+        position: relative;
+        margin-bottom: 24px;
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 18px 60px 18px 20px;
+        font-size: 18px;
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        border-bottom: 2px solid #a8e6a8;
+        color: white;
+        outline: none;
+        border-radius: 0;
+        transition: all 0.3s ease;
+      }
+
+      .search-input::placeholder {
+        color: #888;
+      }
+
+      .search-input:focus {
+        border-bottom-color: white;
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      .search-icon {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 20px;
+        color: #a8e6a8;
+      }
+
+      .close-search {
+        position: absolute;
+        top: 40px;
+        right: 40px;
+        font-size: 28px;
+        color: #aaa;
+        cursor: pointer;
+        transition: color 0.3s;
+      }
+
+      .close-search:hover {
+        color: white;
+      }
+
+      .search-hint {
+        font-size: 14px;
+        color: #888;
+        margin-top: 16px;
+      }
+
+      /* === HERO SECTION === */
+      .hero {
+        position: relative;
+        height: 100vh;
+        min-height: 650px;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      .hero-bg {
+        position: absolute;
+        height: 95%;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('photo_2025-10-29_09-25-33.jpg') center/cover;
+        filter: brightness(0.6);
+        z-index: 1;
+        animation: brightness 1.5s forwards;
+      }
+
+      @keyframes brightness {
+        0% {
+          filter: brightness(0.2);
+          transform: scale(1.2);
+        }
+
+        75% {
+          filter: brightness(0.6);
+          transform: scale(1);
+        }
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 600px;
+        padding: 0 40px;
+        margin-top: -50px;
+        animation: blur 1.5s forwards;
+      }
+
+      @keyframes blur {
+        0% {
+          opacity: 0;
+          transform: translateY(20%);
+        }
+
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero-content h1 {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 82px;
+        font-weight: 400;
+        line-height: 1;
+        margin-bottom: 20px;
+        letter-spacing: 1px;
+        animation: slideInBottom 1.5s forwards;
+      }
+
+      @keyframes slideInBottom {
+        0% {
+          transform: translateY(100%);
+          opacity: 0;
+        }
+
+        100% {
+          transform: translateY(0);
+          opacity: 1;
+
+        }
+      }
+
+      .hero-content p {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 20px;
+        margin-bottom: 32px;
+        line-height: 1.5;
+        opacity: 0.95;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 20px;
+      }
+
+      .btn {
+        padding: 14px 32px;
+        font-size: 14px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        text-decoration: none;
+        border: 1.5px solid white;
+        border-radius: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.4s ease;
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: white;
+      }
+
+      .btn-outline:hover {
+        border-color: #80c680;
+        color: #80c680;
+      }
+
+      .btn-solid {
+        background: transparent;
+        color: white;
+      }
+
+      .btn-solid:hover {
+        background: transparent;
+        color: #a8e6a8;
+        border-color: #a8e6a8;
+      }
+
+      /* === RESPONSIVE === */
+      @media (max-width: 992px) {
+        .hero-content h1 {
+          font-size: 64px;
+        }
+
+        .hero-content {
+          margin-top: 80px;
+          padding: 0 30px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .header .container {
+          flex-direction: column;
+          gap: 16px;
+        }
+
+        .nav ul {
+          gap: 20px;
+        }
+
+        .hero-content h1 {
+          font-size: 52px;
+        }
+
+        .hero-buttons {
+          flex-direction: column;
+        }
+
+        .search-container {
+          padding: 0 20px;
+        }
+
+        .close-search {
+          top: 20px;
+          right: 20px;
+        }
+      }
+
+      /* SECOND HEADER */
+      .second-header {
+        background: #f4f4f4;
+        padding: 16px 0;
+        border-bottom: 1px solid #eee;
+        position: sticky;
+        top: 0;
+        z-index: 1030;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+      }
+
+      .second-header.scrolled {
+        padding: 12px 0;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      }
+
+      .logo-img {
+        width: 36px;
+        height: 36px;
+        background: #eee;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        color: #80c680;
+      }
+
+      .admin-side {
+        border: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 50px;
+        background-color: #e7e7e7;
+        color: rgb(75, 75, 75);
+        font-size: 20px;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: 0.3s all;
+      }
+
+      .admin-side:hover {
+        background-color: #dadada;
+      }
+
+      @media (max-width: 768px) {
+        .min-order {
+          display: none;
+        }
+      }
+
+      .categories {
+        background: white;
+        padding: 15px 0;
+        margin-top: -100px;
+        border-bottom: 1px solid #eee;
+        position: sticky;
+        top: 75px;
+        z-index: 1020;
+      }
+
+      /************************** For mobile devices (less than 768px) *******************************/
+
+      @media (max-width: 768px) {
+        #categoriesList {
+    justify-content: flex-start !important;
+    scroll-behavior: auto !important;
+    scroll-snap-type: none !important;
+  }
+        
+        .categories {
+          position: fixed;
+          bottom: 0;
+          top: auto;
+          left: 0;
+          width: 100%;
+          z-index: 1050;
+          border-top: 1px solid #ddd;
+          border-bottom: none;
+          background: #fff;
+          margin-top: 0;
+          padding: 10px 0;
+          box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+
+          transform: translateY(100%);
+          transition: transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+          opacity: 0;
+        }
+
+        .categories.show-on-scroll {
+          transform: translateY(0);
+          opacity: 1;
+        }
+
+        body.categories-visible {
+          padding-bottom: 100px;
+        }
+
+        body {
+          padding-bottom: 100px;
+        }
+
+        .categories-list {
+          justify-content: center;
+        }
+
+        .categories-arrow {
+          display: none !important;
+        }
+      }
+
+      /***********************************************************************************************/
+
+      /* NOAN’ANAVIY SUBTITLE – 3 XIL VARIANT */
+.subtitle {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+  display: block;
+}
+
+/* 1-variant: Gradient text + emoji */
+.subtitle-gradient {
+  background: linear-gradient(135deg, #a8e6a8, #4caf50);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+      /* Kategoriya sarlavhalarini pastga surish */
+#categories-container .col-12.mb-3 {
+    margin-top: 50px !important;   /* <--- Bu yerni o‘zgartirib, qanchaga tushirishni belgilaysiz */
+}
+
+/* Birinchi kategoriyani (Popular) tepada ortiqcha bo‘sh joy qoldirmaslik uchun */
+#categories-container .col-12.mb-3:first-child {
+    margin-top: 30px !important;   /* yoki 20px, yoki 0 – xohlaganingizcha */
+}
+
+      .categories-title {
+        font-size: 11px;
+        color: #777;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+
+      .categories-list {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        /* padding: 10px 0; */
+        scrollbar-width: none;
+      }
+
+      .categories-list::-webkit-scrollbar {
+        display: none;
+      }
+
+      .category-item {
+        min-width: 100px;
+        text-align: center;
+        text-decoration: none;
+        color: #555;
+        transition: all 0.3s;
+      }
+
+      .category-item:hover {
+        color: #80c680;
+      }
+
+      .category-icon {
+        width: 56px;
+        height: 56px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 12px;
+        font-size: 28px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s;
+      }
+
+      .category-item:hover .category-icon {
+        background: #f0f8f0;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(128, 198, 128, 0.2);
+      }
+
+      .category-label {
+        font-size: 13px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100px;
+      }
+
+      /* Categories Scroll Arrows */
+      .categories-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: white;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        color: #777;
+        font-size: 16px;
+      }
+
+      .categories-arrow:hover {
+        background: #f0f8f0;
+        color: #80c680;
+      }
+
+      .categories-arrow.left {
+        left: -18px;
+      }
+
+      .categories-arrow.right {
+        right: -18px;
+      }
+
+      /* Responsive */
+      @media (max-width: 992px) {
+        .banner-content {
+          flex-direction: column;
+          text-align: center;
+          padding: 40px 20px;
+        }
+
+        .banner-text h2 {
+          font-size: 28px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .banner-text h2 {
+          font-size: 24px;
+        }
+
+        .slider-arrow {
+          width: 36px;
+          height: 36px;
+          font-size: 16px;
+        }
+      }
+
+      /* Carousel rasmlar uchun joy */
+      .carousel-item img {
+        max-height: 200px;
+        object-fit: contain;
+      }
+
+      .product-card {
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        height: 100%;
+      }
+
+      .product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .product-img {
+        width: 100%;
+        height: 140px;
+        object-fit: cover;
+        background: #f0f0f0;
+      }
+
+      .product-title {
+        font-size: 0.85rem;
+        color: #333;
+        margin: 0.5rem 0 0.25rem;
+        display: -webkit-box;
+        /* -webkit-line-clamp: 2;  */
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        line-height: 1.4;
+      }
+
+      #product-image {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 12px 12px 0 0;
+        transition: 0.3s all;
+      }
+
+      #product-image:hover {
+        transform: scale(1.05);
+      }
+
+      .price-btn {
+        border: 1px solid #0d9769;
+        border-radius: 7px;
+        font-weight: 500;
+        color: #0d9769;
+        margin: 15px;
+        transition: 0.2s all;
+      }
+
+      .price-btn:hover {
+        background-color: #0d9769;
+        color: white;
+      }
+
+
+      /* === FOOTER === */
+      .site-footer {
+        background: #0a1a0a;
+        color: #aaa;
+        padding: 80px 0 40px;
+        font-family: 'Montserrat', sans-serif;
+        margin-top: 120px;
+      }
+
+      .site-footer a {
+        color: #ccc;
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .site-footer a:hover {
+        color: #a8e6a8;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1.5fr;
+        gap: 40px;
+        margin-bottom: 40px;
+      }
+
+      .footer-brand .logo-img {
+        background: rgba(168, 230, 168, 0.15);
+        color: #a8e6a8;
+      }
+
+      .footer-brand .logo-text {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        color: #a8e6a8;
+      }
+
+      .footer-brand .tagline {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1.8px;
+        color: #80c680;
+        font-weight: 500;
+      }
+
+      .footer-desc {
+        font-size: 14px;
+        line-height: 1.7;
+        color: #999;
+        max-width: 320px;
+      }
+
+      .social-links a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 50%;
+        font-size: 18px;
+        margin-right: 8px;
+        transition: all 0.3s ease;
+      }
+
+      .social-links a:hover {
+        background: #a8e6a8;
+        color: #0a1a0a;
+        transform: translateY(-3px);
+      }
+
+      .footer-title {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 18px;
+        color: #fff;
+        margin-bottom: 20px;
+        font-weight: 700;
+      }
+
+      .footer-nav ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .footer-nav li {
+        margin-bottom: 12px;
+      }
+
+      .footer-nav a {
+        font-size: 14.5px;
+        font-weight: 400;
+      }
+
+      .qr-code img {
+        border: 8px solid #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .footer-divider {
+        border-color: rgba(168, 230, 168, 0.15);
+      }
+
+      .footer-bottom {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 16px;
+        font-size: 13.5px;
+        color: #777;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 992px) {
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 48px;
+        }
+
+        .footer-brand {
+          grid-column: 1 / -1;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .site-footer {
+          padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .app-badges {
+          justify-content: center;
+        }
+
+        .app-badges img:last-child {
+          height: 55px !important;
+        }
+      }
+      /* QIDIRUV UCHUN HIGHLIGHT */
+.search-highlight {
+  background: #a8e6a8 !important;
+  box-shadow: 0 0 20px rgba(168, 230, 168, 0.6) !important;
+  transform: translateY(-10px) scale(1.05) !important;
+  z-index: 10;
+  position: relative;
+}
+    </style>
+  </head>
+
+  <body>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+      <div class="container">
+        <!-- Logo (Rasm joyi) -->
+        <a href="index.html" class="d-flex align-items-center text-dark text-decoration-none">
+          <div class="logo-img me-2">
+            <i class="fas fa-leaf"></i>
+          </div>
+          <span class="fw-bold" style="color: white; letter-spacing: 1.1px; font-size: 20px;">Ecomarket</span>
+        </a>
+        </a>
+
+        <!-- Navigation -->
+        <nav class="nav">
+          <ul>
+            <li><a href="#category-fruits-vegetables">FRUITS</a></li>
+            <li><a href="#category-technic">Technic</a></li>
+            <li><a href="learn-more.html">About Us</a></li>
+            <li><a href="#categories">Journal</a></li>
+          </ul>
+        </nav>
+
+        <!-- Header Right -->
+        <div class="header-right">
+          <div class="language">En</div>
+          <a href="#" class="icon-btn" id="searchBtn">
+            <i class="fas fa-search"></i>
+          </a>
+          <a href="register.html" class="icon-btn">
+            <i class="fas fa-user"></i>
+          </a>
+          <a href="#" class="icon-btn">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="cart-count">9+</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- SEARCH OVERLAY -->
+    <div class="search-overlay" id="searchOverlay">
+      <div class="close-search" id="closeSearch">&times;</div>
+      <div class="search-container">
+        <div class="search-input-wrapper">
+          <input type="text" class="search-input" id="globalSearch" placeholder="Search products ..." autofocus />
+          <i class="fas fa-search search-icon"></i>
+        </div>
+        <p class="search-hint">Try: "Fruits", "Vegetables", "Bread", ...</p>
+      </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <h1>Ecomarket</h1>
+        <p>Europe’s best ethical certified sustainable brands</p>
+        <div class="hero-buttons">
+          <a href="learn-more.html" class="btn btn-outline">Learn More</a>
+          <a href="#secondHeader" class="btn btn-solid">Buy Now</a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECOND HEADER (kulrang) -->
+    <header class="second-header" id="secondHeader">
+      <div class="container">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+          <a href="admin-login.html">
+            <div class="admin-side"><i class="fa-solid fa-user-tie"></i></div>
+          </a>
+          <!-- Logo -->
+          <a href="index.html" class="d-flex align-items-center text-dark text-decoration-none">
+            <div class="logo-img me-2">
+              <i class="fas fa-leaf"></i>
+            </div>
+            <span class="fw-bold">Ecomarket</span>
+          </a>
+
+          <!-- Search -->
+          <div class="search-bar flex-grow-1" style="max-width: 420px;">
+            <div class="position-relative">
+              <input type="text" id="globalSearch" class="form-control rounded-pill ps-4" placeholder="Product search">
+              <i class="fas fa-search position-absolute end-0 top-50 translate-middle-y me-3 text-muted"></i>
+            </div>
+          </div>
+
+          <!-- Catalog -->
+          <a href="#" class="btn btn-dark rounded-pill px-4 d-flex align-items-center gap-2">
+            <i class="fas fa-th"></i>
+            <span class="d-none d-md-inline">Catalog</span>
+          </a>
+
+          <!-- Address -->
+          <div class="dropdown">
+            <a href="#" class="text-muted text-decoration-none d-flex align-items-center gap-1 dropdown-toggle"
+              data-bs-toggle="dropdown">
+              <i class="fas fa-map-marker-alt"></i>
+              <span class="d-none d-lg-inline">Choose a delivery address</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+              <li><small class="text-muted px-3">We will calculate the delivery time and cost.</small></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" href="#">Moscow, 10 Lenin Street</a></li>
+              <li><a class="dropdown-item" href="#">25 Nevsky Prospekt, Saint Petersburg</a></li>
+              <li><a class="dropdown-item" href="#">Kazan, 15 Baumana Street</a></li>
+            </ul>
+          </div>
+
+          <!-- Min Order -->
+          <div class="min-order">
+            <div class="bg-white rounded-pill px-3 py-2 shadow-sm d-flex align-items-center gap-2 text-success small">
+              <i class="fas fa-truck"></i>
+              <div>
+                <div>Minimum order amount is 3500 ₽</div>
+                <div class="text-success">We will deliver it for 299 rubles</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- BANNER CAROUSEL -->
+    <section class="banner-carousel py-4">
+      <div class="container">
+        <div id="promoCarousel" class="carousel slide rounded-4 overflow-hidden" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <!-- 1-SLAYD -->
+            <div class="carousel-item active">
+              <div class="row g-0" style="height: 240px;">
+                <div class="col-md-12 text-center">
+                  <img src="https://ecomarket.ru/imgs/welcome/1447.png" alt="Slayd 1" class="img-fluid"
+                    style="object-fit: cover; height: 100%;">
+                </div>
+              </div>
+            </div>
+            <!-- 2-SLAYDLAR -->
+            <div class="carousel-item">
+              <div class="row g-0" style="height: 240px;">
+                <div class="col-md-12 text-center">
+                  <img src="https://ecomarket.ru/imgs/welcome/1424.png" alt="Slayd 2" class="img-fluid"
+                    style="object-fit: cover; height: 100%;">
+                </div>
+              </div>
+            </div>
+            <!-- 3-SLAYD -->
+            <div class="carousel-item">
+              <div class="row g-0" style="height: 240px;">
+                <div class="col-md-12 text-center">
+                  <img src="	https://ecomarket.ru/imgs/welcome/1441.png" alt="Slayd 3" class="img-fluid"
+                    style="object-fit: cover; height: 100%;">
+                </div>
+              </div>
+            </div>
+            <!-- 4-SLAYD -->
+            <div class="carousel-item">
+              <div class="row g-0" style="height: 240px;">
+                <div class="col-md-12 text-center">
+                  <img src="https://ecomarket.ru/imgs/welcome/1451.png" alt="Slayd 4" class="img-fluid"
+                    style="object-fit: cover; height: 100%;">
+                </div>
+              </div>
+            </div>
+            <!-- 5-SLAYD -->
+            <div class="carousel-item">
+              <div class="row g-0" style="height: 240px;">
+                <div class="col-md-12 text-center">
+                  <img src="https://ecomarket.ru/imgs/welcome/1453.png" alt="Slayd 5" class="img-fluid"
+                    style="object-fit: cover; height: 100%;">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <button class="carousel-control-prev" type="button" data-bs-target="#promoCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#promoCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+
+          <!-- Indicators -->
+          <div class="carousel-indicators position-relative mt-3">
+            <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="2"></button>
+            <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="3"></button>
+            <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="4"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!------------------------------------------------------------------------ CATEGORIES ----------------------------------------------------------------------------->
+
+
+    <section class="categories" id="categories">
+      <div class="container" style="position:relative;">
+        <div class="categories-list" id="categoriesList">
+          <a href="#category-popular" class="category-item" onclick="scrollToCategory('category-popular'); return false;">
+            <div class="category-icon"><i class="fas fa-star"></i></div>
+            <div class="category-label">Popular</div>
+          </a>
+          <a href="#category-fruits-vegetables" class="category-item" onclick="scrollToCategory('category-fruits-vegetables'); return false;">
+            <div class="category-icon"><i class="fas fa-apple-alt"></i></div>
+            <div class="category-label">Fruits & Vegetables</div>
+          </a>
+          <a href="#category-dairy-products" class="category-item" onclick="scrollToCategory('category-dairy-products'); return false;">
+            <div class="category-icon"><i class="fas fa-cheese"></i></div>
+            <div class="category-label">Dairy Products</div>
+          </a>
+          <a href="#category-meat-poultry-and-fish" class="category-item" onclick="scrollToCategory('category-meat-poultry-and-fish'); return false;">
+            <div class="category-icon"><i class="fas fa-drumstick-bite"></i></div>
+            <div class="category-label">Meat, poultry and fish</div>
+          </a>
+          <a href="#category-bread-and-pastries" class="category-item" onclick="scrollToCategory('category-bread-and-pastries'); return false;">
+            <div class="category-icon"><i class="fas fa-bread-slice"></i></div>
+            <div class="category-label">Bread and pastries</div>
+          </a>
+          <a href="#category-ready-made-food" class="category-item" onclick="scrollToCategory('category-ready-made-food'); return false;">
+            <div class="category-icon"><i class="fas fa-utensils"></i></div>
+            <div class="category-label">Ready-made food</div>
+          </a>
+          <a href="#category-confectionery-products" class="category-item" onclick="scrollToCategory('category-confectionery-products'); return false;">
+            <div class="category-icon"><i class="fas fa-cookie"></i></div>
+            <div class="category-label">Confectionery products</div>
+          </a>
+          <a href="#category-grocery-stores" class="category-item" onclick="scrollToCategory('category-grocery-stores'); return false;">
+            <div class="category-icon"><i class="fas fa-shopping-basket"></i></div>
+            <div class="category-label">Grocery Stores</div>
+          </a>
+          <a href="#category-water-and-juices" class="category-item" onclick="scrollToCategory('category-water-and-juices'); return false;">
+            <div class="category-icon"><i class="fas fa-wine-bottle"></i></div>
+            <div class="category-label">Water and juices</div>
+          </a>
+          <a href="#category-dried-fruits-and-nuts" class="category-item" onclick="scrollToCategory('category-dried-fruits-and-nuts'); return false;">
+            <div class="category-icon"><i class="fas fa-lemon"></i></div>
+            <div class="category-label">Dried fruits and nuts</div>
+          </a>
+          <a href="#category-frozen-food-products" class="category-item" onclick="scrollToCategory('category-frozen-food-products'); return false;">
+            <div class="category-icon"><i class="fas fa-ice-cream"></i></div>
+            <div class="category-label">Frozen food products</div>
+          </a>
+          <a href="#category-for-children" class="category-item" onclick="scrollToCategory('category-for-children'); return false;">
+            <div class="category-icon"><i class="fas fa-baby"></i></div>
+            <div class="category-label">For children</div>
+          </a>
+          <a href="#category-beauty-sports-and-clothing" class="category-item" onclick="scrollToCategory('category-beauty-sports-and-clothing'); return false;">
+            <div class="category-icon"><i class="fas fa-heart"></i></div>
+            <div class="category-label">Beauty, sports and clothing</div>
+          </a>
+          <a href="#category-for-sports" class="category-item" onclick="scrollToCategory('category-for-sports'); return false;">
+            <div class="category-icon"><i class="fas fa-dumbbell"></i></div>
+            <div class="category-label">For sports</div>
+          </a>
+          <a href="#category-for-your-home" class="category-item" onclick="scrollToCategory('category-for-your-home'); return false;">
+            <div class="category-icon"><i class="fas fa-home"></i></div>
+            <div class="category-label">For your home</div>
+          </a>
+          <a href="#category-technic" class="category-item" onclick="scrollToCategory('category-technic'); return false;">
+            <div class="category-icon"><i class="fas fa-tv"></i></div>
+            <div class="category-label">Technic</div>
+          </a>
+        </div>
+
+        <div class="categories-arrow left" id="catPrev">
+          <i class="fas fa-chevron-left"></i>
+        </div>
+        <div class="categories-arrow right" id="catNext">
+          <i class="fas fa-chevron-right"></i>
+        </div>
+      </div>
+    </section>
+
+
+    <!------------------------------------------------- PRODUCTS SECTION ---------------------------------------------->
+
+
+    <section class="py-5 bg-light" id="products-section">
+      <div class="container">
+        <div id="categories-container" class="row g-4">
+          <div class="col-12 text-center">
+            <div class="spinner-border text-success" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+
+          <!-- Logo & Description -->
+          <div class="footer-brand">
+            <a href="index.html" class="logo d-flex align-items-center text-decoration-none">
+              <div class="logo-img me-3">
+                <i class="fas fa-leaf"></i>
+              </div>
+              <div>
+                <h2 class="logo-text mb-0">Ecomarket</h2>
+                <p class="tagline mb-0">Europe’s best ethical brands</p>
+              </div>
+            </a>
+            <p class="footer-desc mt-3">
+              We care about nature and your health. Only certified eco-products from trusted farmers across Europe.
+            </p>
+            <div class="social-links mt-4">
+              <a href="#" aria-label="VK"><i class="fab fa-vk"></i></a>
+              <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+
+          <!-- Navigation Columns -->
+          <div class="footer-nav">
+            <h4 class="footer-title">About Us</h4>
+            <ul>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Public Offer</a></li>
+              <li><a href="#">Eco-Friendly Practices</a></li>
+              <li><a href="#">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-nav">
+            <h4 class="footer-title">For Customers</h4>
+            <ul>
+              <li><a href="#">Payment Methods</a></li>
+              <li><a href="#">Delivery Information</a></li>
+              <li><a href="#">Returns & Refunds</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-nav">
+            <h4 class="footer-title">Mobile App</h4>
+            <div class="app-badges d-flex gap-2 mt-3">
+              <a href="#"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
+                  alt="Download on the App Store" height="40"></a>
+              <a href="#"><img
+                  src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
+                  alt="Get it on Google Play" height="60"></a>
+            </div>
+            <div class="qr-code mt-3">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://ecomarket.ru/app"
+                alt="Download App QR Code">
+            </div>
+          </div>
+
+        </div>
+
+        <hr class="footer-divider my-5">
+
+        <div class="footer-bottom">
+          <div class="copyright">
+            © 2024–2025 “Ecomarket LLC”. All rights reserved.
+          </div>
+        </div>
+      </div>
+    </footer>
+
+
+    <script src="products.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // === HEADER SCROLL EFFECT ===
+      window.addEventListener('scroll', () => {
+        const header = document.getElementById('header');
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+
+      // Second header va categories uchun scroll kuzatish
+      window.addEventListener('scroll', () => {
+        const secondHeader = document.getElementById('secondHeader');
+        const categories = document.querySelector('.categories');
+        const body = document.body;
+
+        // Second header scrolled bo'lsa
+        if (window.scrollY > 400) {
+          secondHeader.classList.add('scrolled');
+
+          // categories ni ko'rsatish
+          categories.classList.add('show-on-scroll');
+          body.classList.add('categories-visible');
+        } else {
+          secondHeader.classList.remove('scrolled');
+
+          // categories ni yashirish
+          categories.classList.remove('show-on-scroll');
+          body.classList.remove('categories-visible');
+        }
+      });
+
+      // === SEARCH ===
+      const searchBtn = document.getElementById('searchBtn');
+      const searchOverlay = document.getElementById('searchOverlay');
+      const closeSearch = document.getElementById('closeSearch');
+      const searchInput = document.querySelector('.search-input');
+
+      searchBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        searchOverlay.classList.add('active');
+        setTimeout(() => searchInput.focus(), 300);
+      });
+
+      closeSearch.addEventListener('click', () => {
+        searchOverlay.classList.remove('active');
+      });
+
+      // Close on Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && searchOverlay.classList.contains('active')) {
+          searchOverlay.classList.remove('active');
+        }
+      });
+
+      // Second header scroll effekt
+      window.addEventListener('scroll', () => {
+        const secondHeader = document.getElementById('secondHeader');
+        if (window.scrollY > 100) {
+          secondHeader.classList.add('scrolled');
+        } else {
+          secondHeader.classList.remove('scrolled');
+        }
+      });
+
+      // Categories scroll tugmalari (ixtiyoriy)
+      const categoriesList = document.getElementById('categoriesList');
+      const catPrev = document.getElementById('catPrev');
+      const catNext = document.getElementById('catNext');
+
+      catNext.addEventListener('click', () => {
+        categoriesList.scrollBy({ left: 300, behavior: 'smooth' });
+      });
+
+      catPrev.addEventListener('click', () => {
+        categoriesList.scrollBy({ left: -300, behavior: 'smooth' });
+      });
+
+
+      // products.js dan data olish
+      function loadProducts() {
+        if (typeof initialProducts === 'undefined') {
+          document.getElementById('categories-container').innerHTML = `
+            <div class="col-12 text-center text-danger">
+              <i class="fas fa-exclamation-triangle"></i> products.js yuklanmadi.
+            </div>
+          `;
+          return;
+        }
+
+        const data = initialProducts;
+        localStorage.setItem('ecoProducts', JSON.stringify(data)); // admin uchun
+        displayProducts(data);
+      }
+
+      function scrollToCategory(id) {
+  const element = document.getElementById(id);
+  if (element) {
+    const offset = 120; // second-header va categories balandligi
+    const top = element.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo({
+      top: top,
+      behavior: 'smooth'
+    });
+  }
+}
+
+      function displayProducts(data) {
+        const container = document.getElementById('categories-container');
+        container.innerHTML = '';
+
+        data.categories.forEach(category => {
+          const title = document.createElement('div');
+          title.className = 'col-12 mb-3 category-title';
+          const safeId = 'category-' + category.name.toLowerCase()
+  .replace(/ & /g, '-')
+  .replace(/, /g, '-')
+  .replace(/\.\.\./g, '')
+  .replace(/[^a-z0-9-]/g, '-')
+  .replace(/-+/g, '-');
+
+title.id = safeId;
+title.innerHTML = `
+  <h3 class="h5 fw-bold text-success">${category.name}</h3>
+  <hr class="border-success border-2 opacity-50 w-25">
+`;
+          container.appendChild(title);
+
+          const row = document.createElement('div');
+          row.className = 'row g-3';
+
+          category.products.forEach(product => {
+            const col = document.createElement('div');
+            col.className = 'col-6 col-sm-4 col-md-3 col-lg-2';
+            col.innerHTML = `
+              <div class="card h-100 border-0 shadow-sm rounded overflow-hidden" 
+                   style="cursor: pointer; transition: 0.3s;" 
+                   onclick="goToSingle(${product.id})"
+                   onmouseover="this.style.transform='translateY(-5px)'"
+                   onmouseout="this.style.transform='translateY(0)'">
+                <img src="${product.image}" id="product-image" class="card-img-top" alt="${product.name}" 
+                     style="height: 180px; object-fit: cover;" onerror="this.src='https://via.placeholder.com/300x200?text=No+Image'">
+                <div class="card-body p-2 text-center">
+                  <h6 class="card-title text-truncate">${product.name}</h6>
+<span class="subtitle subtitle-gradient">
+  ${product.subtitle || 'Clean Delivery • Instant Product • Best Quality'}
+</span>
+<div class="price-btn">${product.price} ₽</div>
+                </div>
+              </div>
+            `;
+            row.appendChild(col);
+          });
+
+          container.appendChild(row);
+        });
+      }
+
+      function goToSingle(id) {
+        window.location.href = `single-page.html?id=${id}`;
+      }
+
+      // Yuklash
+      window.addEventListener('load', loadProducts);
+
+      // MOBILDA CATEGORIES BOSHI CHAPGA QAYTISHI UCHUN
+document.addEventListener('DOMContentLoaded', () => {
+  const catList = document.getElementById('categoriesList');
+  if (catList && window.innerWidth <= 768) {
+    catList.scrollLeft = 0;
+  }
+});
+
+window.addEventListener('load', () => {
+  const catList = document.getElementById('categoriesList');
+  if (catList && window.innerWidth <= 768) {
+    catList.scrollLeft = 0;
+    setTimeout(() => { catList.scrollLeft = 0; }, 100);
+  }
+});
+
+// CATPREV NI KUCHAYTIRISH – ORQAGA QAYTISH
+catPrev.addEventListener('click', () => {
+  categoriesList.scrollBy({ left: -300, behavior: 'smooth' });
+  if (categoriesList.scrollLeft <= 300) {
+    setTimeout(() => { categoriesList.scrollLeft = 0; }, 300);
+  }
+});
+
+// === GLOBAL SEARCH – ENTER BOSILGANDA OLIP BORADI ===
+document.addEventListener('DOMContentLoaded', () => {
+  const searchInputs = document.querySelectorAll('#globalSearch');
+  const container = document.getElementById('categories-container');
+
+  if (!container) return;
+
+  searchInputs.forEach(input => {
+    input.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const query = input.value.trim().toLowerCase();
+        if (!query) return;
+
+        // Avvalgi highlightni o‘chirish
+        container.querySelectorAll('.search-highlight').forEach(el => {
+          el.classList.remove('search-highlight');
+        });
+
+        let found = false;
+
+        // Mahsulot nomlari bo‘yicha qidirish
+        const products = container.querySelectorAll('.card-title');
+        products.forEach(title => {
+          const name = title.textContent.toLowerCase();
+          if (name.includes(query)) {
+            const card = title.closest('.col-6, .col-sm-4, .col-md-3, .col-lg-2');
+            if (card) {
+              card.classList.add('search-highlight');
+              card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              found = true;
+
+              // 2 soniyadan keyin highlightni o‘chirish
+              setTimeout(() => {
+                card.classList.remove('search-highlight');
+              }, 2000);
+            }
+          }
+        });
+
+        // Agar kategoriya nomi bo‘lsa – scrollToCategory ishlatish
+        if (!found) {
+          const categories = container.querySelectorAll('.category-title h3');
+          categories.forEach(cat => {
+            const catName = cat.textContent.toLowerCase();
+            if (catName.includes(query)) {
+              const catId = cat.closest('.category-title').id;
+              scrollToCategory(catId);
+              found = true;
+            }
+          });
+        }
+
+        // Agar topilmasa – inputni qizartirish
+        if (!found) {
+          input.style.borderColor = '#ff4757';
+          setTimeout(() => { input.style.borderColor = ''; }, 1000);
+        } else {
+          // Ikkala inputni sinxronlash
+          searchInputs.forEach(i => i.value = query);
+        }
+      }
+    });
+
+    // Har qanday inputga yozilganda ikkinchisiga ham o‘tkazish
+    input.addEventListener('input', () => {
+      searchInputs.forEach(i => {
+        if (i !== input) i.value = input.value;
+      });
+    });
+  });
+});
+    </script>
+  </body>
+
+</html>

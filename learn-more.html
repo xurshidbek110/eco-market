@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eco Market | About Us</title>
+
+    <link rel="shortcut icon" href="leaf-logo.png" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+      :root {
+        --eco-green: #4CAF50;
+        --eco-light: #8BC34A;
+        --eco-dark: #2E7D32;
+        --bg-light: #F1F8E9;
+      }
+
+      body {
+        font-family: 'Poppins', sans-serif;
+        background: #fff;
+        color: #333;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-weight: 600;
+        color: var(--eco-dark);
+      }
+
+      .section-title {
+        position: relative;
+        display: inline-block;
+        padding-bottom: 10px;
+      }
+
+      .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: var(--eco-green);
+        border-radius: 2px;
+      }
+
+      /* Hero Video */
+      .hero {
+        position: relative;
+        height: 100vh;
+        overflow: hidden;
+        color: white;
+        text-align: center;
+      }
+
+      .hero video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -2;
+      }
+
+      .hero::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: -1;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+        animation: bottomToTop 1s forwards;
+      }
+
+      @keyframes bottomToTop {
+        0% {
+          opacity: 0.3;
+          transform: translateY(30%);
+        }
+
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      }
+
+      .btn-eco {
+        background: var(--eco-light);
+        color: white;
+        padding: 12px 32px;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-decoration: none;
+      }
+
+      .btn-eco:hover {
+        background: var(--eco-green);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(76, 175, 80, 0.3);
+      }
+
+      /* Card Hover */
+      .card-hover {
+        transition: all 0.3s ease;
+        border: none;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .card-hover:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Stats */
+      .stat-number {
+        font-size: 2.8rem;
+        font-weight: 700;
+        color: var(--eco-green);
+      }
+
+      /* Steps */
+      .step-number {
+        width: 50px;
+        height: 50px;
+        background: var(--eco-green);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.3rem;
+        margin-right: 15px;
+      }
+
+      /* Partners */
+      #partners img {
+        cursor: pointer;
+        box-shadow: 1px 5px 10px rgba(0, 0, 0, 0.1);
+        transition: 0.3s all;
+      }
+
+      #partners img:hover {
+        transform: translateY(-5px);
+        box-shadow: 1px 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      /* FAQ */
+      .accordion-button {
+        font-weight: 600;
+        color: var(--eco-dark);
+      }
+
+      .accordion-button:not(.collapsed) {
+        background-color: var(--bg-light);
+        color: var(--eco-green);
+      }
+
+      /* EmailJs */
+      @keyframes float {
+
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .contact-card {
+        transition: all 0.3s ease;
+      }
+
+      .contact-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(76, 175, 80, 0.15) !important;
+      }
+
+      .form-control:focus,
+      .form-control-lg:focus {
+        border-color: #66BB6A !important;
+        box-shadow: 0 0 0 0.25rem rgba(76, 175, 80, 0.25) !important;
+      }
+
+      .btn-eco {
+        background: linear-gradient(45deg, #FFD700, #FFC107);
+        color: #1b5e20;
+        font-weight: 700;
+        border: none;
+        transition: all 0.4s ease;
+      }
+
+      .btn-eco:hover {
+        background: linear-gradient(45deg, #FFC107, #FFB300);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(255, 193, 7, 0.4);
+      }
+
+      .btn-eco:active {
+        transform: translateY(0);
+      }
+
+      /* CTA */
+      .cta-section {
+        background: linear-gradient(135deg, var(--eco-green), var(--eco-light));
+        color: white;
+        border-radius: 20px;
+        padding: 60px 20px;
+        margin: 60px auto;
+        max-width: 1000px;
+      }
+
+      footer {
+        background: var(--eco-dark);
+        color: white;
+        padding: 40px 0;
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .stat-number {
+          font-size: 2.2rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <!-- Hero Video -->
+    <section class="hero">
+      <video autoplay muted loop playsinline>
+        <source src="learnmorevd.mp4" type="video/mp4">
+      </video>
+      <div class="container h-100 d-flex align-items-center justify-content-center">
+        <div class="hero-content">
+          <h1>Eco Market haqida</h1>
+          <p class="lead">Mahalliy fermerlar, toza mahsulotlar va barqaror hayot – hammasi bitta joyda.</p>
+          <a href="#about" class="btn-eco">Batafsil</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-5">
+      <div class="container">
+        <h2 class="text-center section-title mb-5">Biz <span style="color:var(--eco-green)">Kimmiz?</span></h2>
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <img
+              src="https://images.unsplash.com/photo-1593113598332-cd288d649433?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+              alt="Eco Market" class="img-fluid rounded shadow">
+          </div>
+          <div class="col-md-6">
+            <h3>Tabiat va inson o'rtasidagi ko'prik</h3>
+            <p>Eco Market – bu mahalliy fermerlar va ekologik ongiga ega iste'molchilarni bog'laydigan platforma. Biz
+              o'rtadagi vositachilarni olib tashlaymiz, toza va adolatli narxlarni ta'minlaymiz.</p>
+            <ul class="list-unstyled">
+              <li><i class="fas fa-check text-success me-2"></i> 100% organik mahsulotlar</li>
+              <li><i class="fas fa-check text-success me-2"></i> Tez yetkazib berish</li>
+              <li><i class="fas fa-check text-success me-2"></i> Fermerlarga adolatli daromad</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-5 bg-light">
+      <div class="container">
+        <h2 class="text-center section-title mb-5">Nima uchun <span style="color:var(--eco-green)">Biz?</span></h2>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card card-hover h-100 text-center p-4">
+              <div class="mb-3"><i class="fas fa-leaf fa-3x text-success"></i></div>
+              <h4>Ekologik toza</h4>
+              <p>Barcha mahsulotlar kimyoviy moddalarsiz yetishtiriladi.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card card-hover h-100 text-center p-4">
+              <div class="mb-3"><i class="fas fa-truck fa-3x text-success"></i></div>
+              <h4>Tez yetkazib berish</h4>
+              <p>24 soat ichida uyingizga yetkazamiz.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card card-hover h-100 text-center p-4">
+              <div class="mb-3"><i class="fas fa-handshake fa-3x text-success"></i></div>
+              <h4>Adolatli narx</h4>
+              <p>Fermerlar o‘z mehnati uchun haq oladi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="py-5">
+      <div class="container">
+        <div class="row text-center">
+          <div class="col-6 col-md-3 mb-4">
+            <div class="stat-number">50+</div>
+            <p>Fermer hamkor</p>
+          </div>
+          <div class="col-6 col-md-3 mb-4">
+            <div class="stat-number">1000+</div>
+            <p>Baxtli mijoz</p>
+          </div>
+          <div class="col-6 col-md-3 mb-4">
+            <div class="stat-number">2.5t</div>
+            <p>CO₂ kamaytirildi</p>
+          </div>
+          <div class="col-6 col-md-3 mb-4">
+            <div class="stat-number">7</div>
+            <p>Shahar qamrovi</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it Works -->
+    <section class="py-5 bg-light">
+      <div class="container">
+        <h2 class="text-center section-title mb-5">Qanday <span style="color:var(--eco-green)">Ishlaydi?</span></h2>
+        <div class="row">
+          <div class="col-md-3 text-center mb-4">
+            <div class="d-flex align-items-center justify-content-center mb-3">
+              <div class="step-number">1</div>
+            </div>
+            <h5>Ro'yxatdan o'ting</h5>
+            <p>Saytda yoki ilovada hisob yarating.</p>
+          </div>
+          <div class="col-md-3 text-center mb-4">
+            <div class="d-flex align-items-center justify-content-center mb-3">
+              <div class="step-number">2</div>
+            </div>
+            <h5>Mahsulot tanlang</h5>
+            <p>Yangi sabzavot va mevalarni ko'ring.</p>
+          </div>
+          <div class="col-md-3 text-center mb-4">
+            <div class="d-flex align-items-center justify-content-center mb-3">
+              <div class="step-number">3</div>
+            </div>
+            <h5>Buyurtma bering</h5>
+            <p>Onlayn yoki naqd pul bilan.</p>
+          </div>
+          <div class="col-md-3 text-center mb-4">
+            <div class="d-flex align-items-center justify-content-center mb-3">
+              <div class="step-number">4</div>
+            </div>
+            <h5>Qabul qiling</h5>
+            <p>Ertasi kuni yangi mahsulot!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact -->
+    <section class="py-5">
+      <div class="container">
+        <h2 class="text-center section-title mb-5">Ekologik <span style="color:var(--eco-green)">Ta'sir</span></h2>
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="p-4 bg-light rounded">
+              <h4><i class="fas fa-globe text-success me-2"></i> Kamaygan uglerod izi</h4>
+              <p>Mahalliy yetkazib berish tufayli transport chiqindilari 70% ga kamaydi.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="p-4 bg-light rounded">
+              <h4><i class="fas fa-recycle text-success me-2"></i> Zero Waste</h4>
+              <p>Qadoqlashda faqat qayta ishlanadigan materiallar ishlatiladi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partners -->
+    <section class="py-5 bg-light">
+      <div class="container" id="partners">
+        <h2 class="text-center section-title mb-5">Bizning <span style="color:var(--eco-green)">Hamkorlar</span></h2>
+        <div class="row justify-content-center">
+          <div class="col-4 col-md-2 mb-3">
+            <a href="https://hamkorbank.uz/"><img
+                src="https://avatars.mds.yandex.net/i?id=7bbdafda6562afd5729ec504001ddae3914be320-4507927-images-thumbs&n=13"
+                alt="Partner" class="img-fluid rounded"></a>
+          </div>
+          <div class="col-4 col-md-2 mb-3">
+            <a href="https://ermak.uz/"><img
+                src="https://avatars.mds.yandex.net/i?id=6dc29948ce2e52cff5117cef90a46b54c851d75b-6906583-images-thumbs&n=13"
+                alt="Partner" class="img-fluid rounded"></a>
+          </div>
+          <div class="col-4 col-md-2 mb-3">
+            <a href="https://www.ung.uz/"><img
+                src="https://avatars.mds.yandex.net/i?id=6c6631a608df91ab639ffa52c29bae16a8b793e4-5858959-images-thumbs&n=13"
+                alt="Partner" class="img-fluid rounded"></a>
+          </div>
+          <div class="col-4 col-md-2 mb-3">
+            <a href="https://korzinka.uz/"><img
+                src="https://avatars.mds.yandex.net/i?id=a390d47b6a9f83e47575d01ffccad1d503a9e3b1-13096966-images-thumbs&n=13"
+                alt="Partner" class="img-fluid rounded"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-5">
+      <div class="container">
+        <h2 class="text-center section-title mb-5">Tez-tez <span style="color:var(--eco-green)">So'raladigan
+            savollar</span></h2>
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1">
+                Mahsulotlar qayerdan keladi?
+              </button>
+            </h2>
+            <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Barcha mahsulotlar Toshkent viloyati va yaqin hududlardagi fermerlardan olinadi.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2">
+                Yetkazib berish qancha turadi?
+              </button>
+            </h2>
+            <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                50 000 so'mdan yuqori buyurtma uchun yetkazib berish bepul.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EmailJs -->
+    <section class="py-5" style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9);">
+      <div class="container">
+        <h2 class="section-title text-center mb-5 animate-fade" style="color: #1b5e20; font-weight: 700;">
+          Biz bilan bog'laning
+        </h2>
+
+        <div class="row justify-content-center">
+          <div class="col-lg-6 col-md-8">
+            <div class="contact-card p-5 rounded-4 shadow-lg" style="background: white; border: 1px solid #a5d6a7; 
+                    animation: float 6s ease-in-out infinite;">
+
+              <form id="contactForm">
+                <div class="mb-4">
+                  <div class="input-group input-group-lg">
+                    <span class="input-group-text bg-transparent border-0">
+                      <i class="fas fa-user text-success"></i>
+                    </span>
+                    <input type="text" name="name" class="form-control form-control-lg border-start-0"
+                      placeholder="Ismingiz" required
+                      style="border-radius: 0 50px 50px 0; box-shadow: 0 0 15px rgba(76,175,80,0.1);">
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <div class="input-group input-group-lg">
+                    <span class="input-group-text bg-transparent border-0">
+                      <i class="fas fa-phone text-success"></i>
+                    </span>
+                    <input type="tel" name="phone" class="form-control form-control-lg border-start-0"
+                      placeholder="+998 90 123 45 67" required
+                      style="border-radius: 0 50px 50px 0; box-shadow: 0 0 15px rgba(76,175,80,0.1);">
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <div class="input-group input-group-lg">
+                    <span class="input-group-text bg-transparent border-0">
+                      <i class="fas fa-envelope text-success"></i>
+                    </span>
+                    <input type="email" name="email" class="form-control form-control-lg border-start-0"
+                      placeholder="Email (ixtiyoriy)"
+                      style="border-radius: 0 50px 50px 0; box-shadow: 0 0 15px rgba(76,175,80,0.1);">
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <textarea name="message" rows="4" class="form-control form-control-lg" placeholder="Xabar yozing..."
+                    required
+                    style="border-radius: 20px; box-shadow: 0 0 15px rgba(76,175,80,0.1); resize: none;"></textarea>
+                </div>
+
+                <button type="submit"
+                  class="btn btn-eco w-100 btn-lg d-flex align-items-center justify-content-center gap-2"
+                  style="height: 56px; font-size: 1.1rem;">
+                  <i class="fas fa-paper-plane"></i>
+                  <span>Yuborish</span>
+                  <div class="spinner-border spinner-border-sm ms-2 d-none" role="status"></div>
+                </button>
+
+                <div class="mt-3 text-center">
+                  <small id="formStatus" class="fw-semibold"></small>
+                </div>
+              </form>
+            </div>
+
+            <div class="text-center mt-4">
+              <p class="text-muted small">
+                Yoki qo‘ng‘iroq qiling:
+                <a href="tel:+998901234567" class="text-success fw-bold">+998 93 531 05 07</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section text-center">
+      <div class="container">
+        <h2>Hozir boshlang!</h2>
+        <p class="lead">Birinchi buyurtmangizda <strong>20% chegirma</strong></p>
+        <a href="index.html" class="btn btn-light btn-lg btn-eco" style="background:white; color:var(--eco-green);">
+          <i class="fas fa-arrow-left me-2"></i> Bosh sahifaga qaytish
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center">
+      <div class="container">
+        <p>&copy; 2025 Eco Market. Barcha huquqlar himoyalangan. <br>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  </body>
+
+</html>

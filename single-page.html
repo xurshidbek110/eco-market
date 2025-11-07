@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecomarket - Mahsulot</title>
+  <link rel="shortcut icon" href="leaf-logo.png" type="image/x-icon">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      background: #f8f9fa;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .product-img {
+      max-height: 400px;
+      object-fit: contain;
+    }
+
+    .buy-btn {
+      background: #80c680;
+      border: none;
+    }
+
+    .buy-btn:hover {
+      background: #27ae60;
+    }
+
+    .buy-btn:active {
+      background: #1e8449;
+    }
+
+    /* SECOND HEADER */
+    .second-header {
+      background: #f4f4f4;
+      padding: 16px 0;
+      border-bottom: 1px solid #eee;
+      position: sticky;
+      top: 0;
+      z-index: 1030;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .second-header.scrolled {
+      padding: 12px 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .logo-img {
+      width: 36px;
+      height: 36px;
+      background: #eee;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #80c680;
+    }
+
+    .admin-side {
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50px;
+      background-color: #e7e7e7;
+      color: rgb(75, 75, 75);
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: 0.3s all;
+    }
+
+    .admin-side:hover {
+      background-color: #dadada;
+    }
+
+    @media (max-width: 768px) {
+      .min-order {
+        display: none;
+      }
+    }
+
+
+    /* === FOOTER === */
+    .site-footer {
+      background: #0a1a0a;
+      color: #aaa;
+      padding: 80px 0 40px;
+      font-family: 'Montserrat', sans-serif;
+      margin-top: 120px;
+    }
+
+    .site-footer a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .site-footer a:hover {
+      color: #a8e6a8;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand .logo-img {
+      background: rgba(168, 230, 168, 0.15);
+      color: #a8e6a8;
+    }
+
+    .footer-brand .logo-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #a8e6a8;
+    }
+
+    .footer-brand .tagline {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: #80c680;
+      font-weight: 500;
+    }
+
+    .footer-desc {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #999;
+      max-width: 320px;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+      font-size: 18px;
+      margin-right: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      background: #a8e6a8;
+      color: #0a1a0a;
+      transform: translateY(-3px);
+    }
+
+    .footer-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 18px;
+      color: #fff;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .footer-nav ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-nav li {
+      margin-bottom: 12px;
+    }
+
+    .footer-nav a {
+      font-size: 14.5px;
+      font-weight: 400;
+    }
+
+    .qr-code img {
+      border: 8px solid #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .footer-divider {
+      border-color: rgba(168, 230, 168, 0.15);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      font-size: 13.5px;
+      color: #777;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 992px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .site-footer {
+        padding: 60px 0 30px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .app-badges {
+        justify-content: center;
+      }
+
+      .app-badges img:last-child {
+        height: 55px !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SECOND HEADER (kulrang) -->
+  <header class="second-header" id="secondHeader">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <a href="admin-login.html">
+          <div class="admin-side"><i class="fa-solid fa-user-tie"></i></div>
+        </a>
+        <!-- Logo -->
+        <a href="index.html" class="d-flex align-items-center text-dark text-decoration-none">
+          <div class="logo-img me-2">
+            <i class="fas fa-leaf"></i>
+          </div>
+          <span class="fw-bold">Ecomarket</span>
+        </a>
+
+        <!-- Search -->
+        <div class="search-bar flex-grow-1" style="max-width: 420px;">
+          <div class="position-relative">
+            <input type="text" id="globalSearch" class="form-control rounded-pill ps-4" placeholder="Product search">
+            <i class="fas fa-search position-absolute end-0 top-50 translate-middle-y me-3 text-muted"></i>
+          </div>
+        </div>
+
+        <!-- Catalog -->
+        <a href="#" class="btn btn-dark rounded-pill px-4 d-flex align-items-center gap-2">
+          <i class="fas fa-th"></i>
+          <span class="d-none d-md-inline">Catalog</span>
+        </a>
+
+        <!-- Address -->
+        <div class="dropdown">
+          <a href="#" class="text-muted text-decoration-none d-flex align-items-center gap-1 dropdown-toggle"
+            data-bs-toggle="dropdown">
+            <i class="fas fa-map-marker-alt"></i>
+            <span class="d-none d-lg-inline">Choose a delivery address</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+            <li><small class="text-muted px-3">We will calculate the delivery time and cost.</small></li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li><a class="dropdown-item" href="#">Moscow, 10 Lenin Street</a></li>
+            <li><a class="dropdown-item" href="#">25 Nevsky Prospekt, Saint Petersburg</a></li>
+            <li><a class="dropdown-item" href="#">Kazan, 15 Baumana Street</a></li>
+          </ul>
+        </div>
+
+        <!-- Min Order -->
+        <div class="min-order">
+          <div class="bg-white rounded-pill px-3 py-2 shadow-sm d-flex align-items-center gap-2 text-success small">
+            <i class="fas fa-truck"></i>
+            <div>
+              <div>Minimum order amount is 3500 ₽</div>
+              <div class="text-success">We will deliver it for 299 rubles</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container py-5">
+    <div class="row">
+      <div class="col-md-6">
+        <img id="product-image" class="img-fluid product-img" alt="Mahsulot">
+      </div>
+      <div class="col-md-6">
+        <h1 id="product-name" class="fw-bold text-success"></h1>
+        <p id="product-price" class="h3 text-muted"></p>
+        <p id="product-info" class="lead"></p>
+        <button class="btn buy-btn text-white px-5" onclick="buyProduct()"><i class="fas fa-cart-plus"></i> Sotib
+          olish</button>
+        <a href="index.html" class="btn btn-outline-secondary ms-3">Orqaga</a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Logo & Description -->
+        <div class="footer-brand">
+          <a href="index.html" class="logo d-flex align-items-center text-decoration-none">
+            <div class="logo-img me-3">
+              <i class="fas fa-leaf"></i>
+            </div>
+            <div>
+              <h2 class="logo-text mb-0">Ecomarket</h2>
+              <p class="tagline mb-0">Europe’s best ethical brands</p>
+            </div>
+          </a>
+          <p class="footer-desc mt-3">
+            We care about nature and your health. Only certified eco-products from trusted farmers across Europe.
+          </p>
+          <div class="social-links mt-4">
+            <a href="#" aria-label="VK"><i class="fab fa-vk"></i></a>
+            <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Navigation Columns -->
+        <div class="footer-nav">
+          <h4 class="footer-title">About Us</h4>
+          <ul>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Public Offer</a></li>
+            <li><a href="#">Eco-Friendly Practices</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav">
+          <h4 class="footer-title">For Customers</h4>
+          <ul>
+            <li><a href="#">Payment Methods</a></li>
+            <li><a href="#">Delivery Information</a></li>
+            <li><a href="#">Returns & Refunds</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav">
+          <h4 class="footer-title">Mobile App</h4>
+          <div class="app-badges d-flex gap-2 mt-3">
+            <a href="#"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
+                alt="Download on the App Store" height="40"></a>
+            <a href="#"><img
+                src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
+                alt="Get it on Google Play" height="60"></a>
+          </div>
+          <div class="qr-code mt-3">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://ecomarket.ru/app"
+              alt="Download App QR Code">
+          </div>
+        </div>
+
+      </div>
+
+      <hr class="footer-divider my-5">
+
+      <div class="footer-bottom">
+        <div class="copyright">
+          © 2024–2025 “Ecomarket LLC”. All rights reserved.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function buyProduct() {
+      alert('✅ Mahsulot savatga qo\'shildi!');
+    }
+    function loadProduct() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const id = parseInt(urlParams.get('id'));
+      if (!id) return window.location.href = 'index.html';
+
+      const data = JSON.parse(localStorage.getItem('ecoProducts') || '{}');
+      let product = null;
+      data.categories?.forEach(cat => {
+        const found = cat.products?.find(p => p.id === id);
+        if (found) product = found;
+      });
+
+      if (!product) return alert('Product not found');
+
+      document.getElementById('product-name').textContent = product.name;
+      document.getElementById('product-price').textContent = `${product.price} ₽`;
+      document.getElementById('product-info').textContent = product.info || 'Mahsulot haqida ma\'lumot mavjud emas.';
+      document.getElementById('product-image').src = product.image;
+    }
+    window.addEventListener('load', loadProduct);
+  </script>
+</body>
+
+</html>
